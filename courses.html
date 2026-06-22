@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รายวิชา — กลุ่มสาระวิทยาศาสตร์ฯ คลองใหญ่วิทยาคม</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .sci  { background: linear-gradient(135deg, #1a5faa, #0891b2); }
+    .bio  { background: linear-gradient(135deg, #16a34a, #0d9488); }
+    .chem { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+    .phys { background: linear-gradient(135deg, #d97706, #f59e0b); }
+    .comp { background: linear-gradient(135deg, #0f172a, #334155); }
+    .tech { background: linear-gradient(135deg, #b45309, #d97706); }
+    .earth { background: linear-gradient(135deg, #0369a1, #0284c7); }
+
+    .filter-bar {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-btn {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--gray);
+      font-family: 'Sarabun', sans-serif;
+      font-size: .82rem;
+      font-weight: 500;
+      padding: .35rem .9rem;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all .18s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.on {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .course-card { display: none; }
+    .course-card.show { display: block; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <img src="favicon.svg" class="nav-icon" alt="Sci-KK" />
+      <span>กลุ่มสาระวิทยาศาสตร์<br>และเทคโนโลยี</span>
+    </a>
+    <button class="hamburger" aria-label="เมนู">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">หน้าแรก</a></li>
+      <li><a href="teachers.html">คณะครู</a></li>
+      <li><a href="courses.html">รายวิชา</a></li>
+      <li><a href="resources.html">แหล่งเรียนรู้</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-header">
+  <img src="favicon.svg" alt="Sci-KK" style="width:56px;height:56px;border-radius:12px;margin:0 auto .75rem;display:block;box-shadow:0 4px 16px rgba(0,0,0,.3)" />
+  <div class="chip" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25)">📚 หลักสูตร</div>
+  <h1>รายวิชาที่เปิดสอน</h1>
+  <p>กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี ทุกระดับชั้น</p>
+</div>
+
+<section class="alt">
+  <div class="container">
+
+    <div class="filter-bar">
+      <button class="filter-btn on" data-filter="all">ทั้งหมด</button>
+      <button class="filter-btn" data-filter="sci">🔬 วิทยาศาสตร์</button>
+      <button class="filter-btn" data-filter="bio">🧬 ชีววิทยา</button>
+      <button class="filter-btn" data-filter="chem">⚗️ เคมี</button>
+      <button class="filter-btn" data-filter="phys">⚡ ฟิสิกส์</button>
+      <button class="filter-btn" data-filter="comp">💻 คอมพิวเตอร์</button>
+      <button class="filter-btn" data-filter="earth">🌍 โลก&ดาราศาสตร์</button>
+    </div>
+
+    <div class="grid grid-2" id="course-grid">
+
+      <!-- วิทยาศาสตร์พื้นฐาน -->
+      <div class="course-card show" data-cat="sci">
+        <div class="course-header sci">🔬 วิทยาศาสตร์พื้นฐาน</div>
+        <div class="course-body">
+          <h3>วิทยาศาสตร์และเทคโนโลยี 1</h3>
+          <p>ศึกษาธรรมชาติของวิทยาศาสตร์ กระบวนการทางวิทยาศาสตร์ เซลล์ สิ่งมีชีวิต และระบบนิเวศเบื้องต้น</p>
+          <span class="tag">ม.1</span><span class="tag">พื้นฐาน</span>
+        </div>
+      </div>
+
+      <div class="course-card show" data-cat="sci">
+        <div class="course-header sci">🔬 วิทยาศาสตร์พื้นฐาน</div>
+        <div class="course-body">
+          <h3>วิทยาศาสตร์และเทคโนโลยี 2</h3>
+          <p>สสาร แรง การเคลื่อนที่ พลังงาน คลื่น และกระบวนการเปลี่ยนแปลงทางเคมี</p>
+          <span class="tag">ม.2</span><span class="tag">พื้นฐาน</span>
+        </div>
+      </div>
+
+      <div class="course-card show" data-cat="sci">
+        <div class="course-header sci">🔬 วิทยาศาสตร์พื้นฐาน</div>
+        <div class="course-body">
+          <h3>วิทยาศาสตร์และเทคโนโลยี 3</h3>
+          <p>ระบบร่างกายมนุษย์ พันธุกรรม วิวัฒนาการ สารละลาย และสมบัติของสาร</p>
+          <span class="tag">ม.3</span><span class="tag">พื้นฐาน</span>
+        </div>
+      </div>
+
+      <!-- ฟิสิกส์ -->
+      <div class="course-card show" data-cat="phys">
+        <div class="course-header phys">⚡ ฟิสิกส์</div>
+        <div class="course-body">
+          <h3>ฟิสิกส์ 1</h3>
+          <p>การเคลื่อนที่แนวตรง กฎการเคลื่อนที่ของนิวตัน แรงและสมดุล งานและพลังงาน</p>
+          <span class="tag">ม.4</span><span class="tag">เพิ่มเติม</span>
+        </div>
+      </div>
+
+      <div class="course-card show" data-cat="phys">
+        <div class="course-header phys">⚡ ฟิสิกส์</div>
+        <div class="course-body">
+          <h3>ฟิสิกส์ 2</h3>
+          <p>คลื่น เสียง แสง ไฟฟ้าสถิต ไฟฟ้ากระแส และสนามแม่เหล็ก</p>
+          <span class="tag">ม.5</span><span class="tag">เพิ่มเติม</span>
+        </div>
+      </div>
+
+      <div class="course-card show" data-cat="phys">
+        <div class="course-header phys">⚡ ฟิสิกส์</div>
+        <div class="course-body">
+          <h3>ฟิสิกส์ 3</h3>
+          <p>ฟิสิกส์นิวเคลียร์ ทฤษฎีสัมพัทธภาพเบื้องต้น ควอนตัม และฟิสิกส์อนุภาค</p>
+          <span class="tag">ม.6</span><span class="tag">เพิ่มเติม</span>
+        </div>
+      </div>
+
+      <!-- เคมี -->
+      <div class="course-card show" data-cat="chem">
+        <div class="course-header chem">⚗️ เคมี</div>
+        <div class="course-body">
+          <h3>เคมี 1</h3>
+          <p>อะตอมและตารางธาตุ พันธะเคมี ปฏิกิริยาเคมี สมการเคมี และสารละลาย</p>
+          <span class="tag">ม.4</span><span class="tag">เพิ่มเติม</span>
+        </div>
+      </div>
+
+      <div class="course-card show" data-cat="chem">
+        <div class="course-header chem">⚗️ เคมี</div>
+        <div class="course-body">
+          <h3>เคมี 2</h3>
+          <p>อัตราการเกิดปฏิกิริยา สมดุลเคมี กรด-เบส ไฟฟ้าเคมี และเคมีอินทรีย์เบื้องต้น</p>
+          <span class="tag">ม.5</span><span class="tag">เพิ่มเติม</span>
+        </div>
+      </div>
+
+      <div class="course-card show" data-cat="chem">
+        <div class="course-header chem">⚗️ เคมี</div>
+        <div class="course-body">
+          <h3>เคมี 3</h3>
+          <p>สารอินทรีย์ พอลิเมอร์ สารชีวโมเลกุล และการประยุกต์ใช้เคมีในชีวิตประจำวัน</p>
+          <span class="tag">ม.6</span><span class="tag">เพิ่มเติม</span>
+        </div>
+      </div>
+
+      <!-- ชีววิทยา -->
+      <div class="course-card show" data-cat="bio">
+        <div class="course-header bio">🧬 ชีววิทยา</div>
+        <div class="course-body">
+          <h3>ชีววิทยา 1</h3>
+          <p>เซลล์และกระบวนการดำรงชีวิต การลำเลียงสาร การสังเคราะห์ด้วยแสง และการหายใจระดับเซลล์</p>
+          <span class="tag">ม.4</span><span class="tag">เพิ่มเติม</span>
+        </div>
+      </div>
+
+      <div class="course-card show" data-cat="bio">
+        <div class="course-header bio">🧬 ชีววิทยา</div>
+        <div class="course-body">
+          <h3>ชีววิทยา 2</h3>
+          <p>พันธุศาสตร์ กรดนิวคลีอิก การแสดงออกของยีน เทคโนโลยีชีวภาพ และวิวัฒนาการ</p>
+          <span class="tag">ม.5</span><span class="tag">เพิ่มเติม</span>
+        </div>
+      </div>
+
+      <div class="course-card show" data-cat="bio">
+        <div class="course-header bio">🧬 ชีววิทยา</div>
+        <div class="course-body">
+          <h3>ชีววิทยา 3</h3>
+          <p>ระบบต่างๆ ของร่างกายมนุษย์ พฤติกรรมสัตว์ นิเวศวิทยา และความหลากหลายทางชีวภาพ</p>
+          <span class="tag">ม.6</span><span class="tag">เพิ่มเติม</span>
+        </div>
+      </div>
+
+      <!-- โลกและดาราศาสตร์ -->
+      <div class="course-card show" data-cat="earth">
+        <div class="course-header earth">🌍 โลกและดาราศาสตร์</div>
+        <div class="course-body">
+          <h3>โลก ดาราศาสตร์ และอวกาศ 1</h3>
+          <p>โครงสร้างโลก แผ่นเปลือกโลก หิน แร่ ภูมิอากาศ และกระบวนการเปลี่ยนแปลงพื้นผิวโลก</p>
+          <span class="tag">ม.4</span><span class="tag">เพิ่มเติม</span>
+        </div>
+      </div>
+
+      <div class="course-card show" data-cat="earth">
+        <div class="course-header earth">🌍 โลกและดาราศาสตร์</div>
+        <div class="course-body">
+          <h3>โลก ดาราศาสตร์ และอวกาศ 2</h3>
+          <p>ระบบสุริยะ ดาวฤกษ์ กาแล็กซี เอกภพ และนวัตกรรมด้านการสำรวจอวกาศ</p>
+          <span class="tag">ม.5</span><span class="tag">เพิ่มเติม</span>
+        </div>
+      </div>
+
+      <!-- คอมพิวเตอร์ -->
+      <div class="course-card show" data-cat="comp">
+        <div class="course-header comp">💻 เทคโนโลยี</div>
+        <div class="course-body">
+          <h3>เทคโนโลยี (วิทยาการคำนวณ) ม.1–3</h3>
+          <p>การคิดเชิงคำนวณ การเขียนโปรแกรมเบื้องต้น การใช้อินเทอร์เน็ต และความปลอดภัยทางไซเบอร์</p>
+          <span class="tag">ม.1–3</span><span class="tag">พื้นฐาน</span>
+        </div>
+      </div>
+
+      <div class="course-card show" data-cat="comp">
+        <div class="course-header comp">💻 เทคโนโลยี</div>
+        <div class="course-body">
+          <h3>วิทยาการคำนวณ ม.4–6</h3>
+          <p>อัลกอริทึม โครงสร้างข้อมูล การเขียนโปรแกรม Python และปัญญาประดิษฐ์เบื้องต้น</p>
+          <span class="tag">ม.4–6</span><span class="tag">พื้นฐาน</span>
+        </div>
+      </div>
+
+      <div class="course-card show" data-cat="comp">
+        <div class="course-header comp">💻 เทคโนโลยี</div>
+        <div class="course-body">
+          <h3>การออกแบบและเทคโนโลยี</h3>
+          <p>กระบวนการออกแบบเชิงวิศวกรรม การแก้ปัญหา นวัตกรรม และ STEM Design</p>
+          <span class="tag">ม.1–6</span><span class="tag">พื้นฐาน</span>
+        </div>
+      </div>
+
+    </div><!-- end grid -->
+  </div>
+</section>
+
+<footer>
+  <strong>กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี</strong><br>
+  โรงเรียนคลองใหญ่วิทยาคม อ.คลองใหญ่ จ.ตราด
+</footer>
+
+<script src="nav.js"></script>
+<script>
+  const btns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.course-card');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      const f = btn.dataset.filter;
+      cards.forEach(c => {
+        if (f === 'all' || c.dataset.cat === f) c.classList.add('show');
+        else c.classList.remove('show');
+      });
+    });
+  });
+</script>
+</body>
+</html>

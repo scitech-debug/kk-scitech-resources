@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แหล่งเรียนรู้ — กลุ่มสาระวิทยาศาสตร์ฯ คลองใหญ่วิทยาคม</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ─── Tab bar ─── */
+    .tab-bar {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gray);
+      padding: .75rem 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      transition: color .18s;
+    }
+
+    .tab-btn:hover { color: var(--navy); }
+
+    .tab-btn.active {
+      color: var(--navy);
+      border-bottom-color: var(--blue);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ─── Section heading ─── */
+    .cat-title {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin: 2rem 0 .75rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+
+    .cat-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .cat-title:first-child { margin-top: 0; }
+
+    /* ─── Resource grid ─── */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-bottom: .5rem;
+    }
+
+    .resource-card {
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .resource-card .resource-icon { background: #f1f5f9; }
+
+    .ext-badge {
+      font-size: .7rem;
+      color: var(--teal);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: .25rem;
+      margin-top: .5rem;
+    }
+
+    /* ─── Internal resource card (no link) ─── */
+    .internal-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: box-shadow .2s, transform .2s;
+    }
+
+    .internal-card:hover {
+      box-shadow: 0 6px 20px rgba(0,0,0,.08);
+      transform: translateY(-2px);
+    }
+
+    .internal-card .resource-icon {
+      font-size: 1.75rem;
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .int-blue  { background: #eff6ff; }
+    .int-green { background: #f0fdf4; }
+    .int-amber { background: #fffbeb; }
+    .int-purple{ background: #f5f3ff; }
+
+    .internal-card h3 { font-size: .95rem; font-weight: 600; color: var(--navy); margin-bottom: .25rem; }
+    .internal-card p  { font-size: .82rem; color: var(--gray); line-height: 1.55; }
+
+    .avail-badge {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 600;
+      padding: .15rem .55rem;
+      border-radius: 99px;
+      margin-top: .55rem;
+    }
+
+    .avail-open   { background: #dcfce7; color: #15803d; }
+    .avail-request{ background: #fef9c3; color: #92400e; }
+    .avail-digital{ background: #dbeafe; color: #1d4ed8; }
+
+    @media (max-width:600px) {
+      .resource-grid { grid-template-columns: 1fr; }
+      .tab-btn { font-size: .875rem; padding: .65rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <img src="favicon.svg" class="nav-icon" alt="Sci-KK" />
+      <span>กลุ่มสาระวิทยาศาสตร์<br>และเทคโนโลยี</span>
+    </a>
+    <button class="hamburger" aria-label="เมนู">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">หน้าแรก</a></li>
+      <li><a href="teachers.html">คณะครู</a></li>
+      <li><a href="courses.html">รายวิชา</a></li>
+      <li><a href="resources.html">แหล่งเรียนรู้</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-header">
+  <img src="favicon.svg" alt="Sci-KK" style="width:56px;height:56px;border-radius:12px;margin:0 auto .75rem;display:block;box-shadow:0 4px 16px rgba(0,0,0,.3)" />
+  <div class="chip" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25)">📚 สื่อการเรียนรู้</div>
+  <h1>แหล่งเรียนรู้และสื่อการสอน</h1>
+  <p>รวบรวมแหล่งเรียนรู้ทั้งภายในโรงเรียนและแหล่งออนไลน์คุณภาพสูง</p>
+</div>
+
+<section class="alt">
+  <div class="container">
+
+    <!-- Tab bar -->
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" role="tab" data-tab="internal">
+        🏫 แหล่งเรียนรู้ภายใน
+      </button>
+      <button class="tab-btn" role="tab" data-tab="external">
+        🌐 แหล่งเรียนรู้ภายนอก
+      </button>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         หัวข้อ 1 : แหล่งเรียนรู้ภายใน
+    ════════════════════════════════════════ -->
+    <div class="tab-panel active" id="tab-internal">
+
+      <div class="cat-title">🔬 ห้องปฏิบัติการและพื้นที่การเรียนรู้</div>
+      <div class="resource-grid">
+
+        <div class="internal-card">
+          <div class="resource-icon int-blue">🧪</div>
+          <div>
+            <h3>ห้องปฏิบัติการวิทยาศาสตร์</h3>
+            <p>ห้องทดลองพร้อมอุปกรณ์ครบครัน สำหรับการทดลองวิทยาศาสตร์ เคมี และชีววิทยา</p>
+            <span class="avail-badge avail-open">เปิดตามตารางสอน</span>
+          </div>
+        </div>
+
+        <div class="internal-card">
+          <div class="resource-icon int-blue">💻</div>
+          <div>
+            <h3>ห้องคอมพิวเตอร์</h3>
+            <p>ห้องปฏิบัติการคอมพิวเตอร์ พร้อมอินเทอร์เน็ตความเร็วสูง สำหรับรายวิชาเทคโนโลยี</p>
+            <span class="avail-badge avail-open">เปิดตามตารางสอน</span>
+          </div>
+        </div>
+
+        <div class="internal-card">
+          <div class="resource-icon int-green">🌿</div>
+          <div>
+            <h3>สวนพฤกษศาสตร์โรงเรียน</h3>
+            <p>แหล่งศึกษาพืชพรรณท้องถิ่น สำหรับรายวิชาชีววิทยาและวิทยาศาสตร์ชีวภาพ</p>
+            <span class="avail-badge avail-open">เปิดตลอดเวลา</span>
+          </div>
+        </div>
+
+        <div class="internal-card">
+          <div class="resource-icon int-purple">📡</div>
+          <div>
+            <h3>มุมดาราศาสตร์</h3>
+            <p>อุปกรณ์สังเกตการณ์ดาว กล้องโทรทรรศน์ และแผนที่ดาว สำหรับรายวิชาโลกและดาราศาสตร์</p>
+            <span class="avail-badge avail-request">ติดต่อครูผู้รับผิดชอบ</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="cat-title">📖 สื่อและวัสดุการสอน</div>
+      <div class="resource-grid">
+
+        <div class="internal-card">
+          <div class="resource-icon int-amber">📚</div>
+          <div>
+            <h3>ห้องสมุดกลุ่มสาระ</h3>
+            <p>หนังสือเรียน หนังสืออ้างอิง และสิ่งพิมพ์วิทยาศาสตร์สำหรับนักเรียนและครู</p>
+            <span class="avail-badge avail-open">เปิดในเวลาราชการ</span>
+          </div>
+        </div>
+
+        <div class="internal-card">
+          <div class="resource-icon int-blue">🎬</div>
+          <div>
+            <h3>คลังสื่อวิดีโอการสอน</h3>
+            <p>วิดีโอบทเรียนที่ครูจัดทำขึ้น ครอบคลุมทุกรายวิชาในกลุ่มสาระ</p>
+            <span class="avail-badge avail-digital">เข้าถึงผ่านระบบโรงเรียน</span>
+          </div>
+        </div>
+
+        <div class="internal-card">
+          <div class="resource-icon int-green">🗂️</div>
+          <div>
+            <h3>ใบงานและแบบทดสอบ</h3>
+            <p>ชุดใบงาน แบบฝึกหัด และข้อสอบรายวิชาที่ครูจัดทำไว้สำหรับทบทวนและเตรียมสอบ</p>
+            <span class="avail-badge avail-digital">ขอรับจากครูประจำวิชา</span>
+          </div>
+        </div>
+
+        <div class="internal-card">
+          <div class="resource-icon int-purple">🖥️</div>
+          <div>
+            <h3>สื่อ PowerPoint และ Infographic</h3>
+            <p>สไลด์ประกอบการสอนและอินโฟกราฟิกสรุปเนื้อหาแต่ละหน่วยการเรียนรู้</p>
+            <span class="avail-badge avail-digital">เข้าถึงผ่านระบบโรงเรียน</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="cat-title">🏆 กิจกรรมและโครงงาน</div>
+      <div class="resource-grid">
+
+        <div class="internal-card">
+          <div class="resource-icon int-amber">🔭</div>
+          <div>
+            <h3>ชมรมวิทยาศาสตร์</h3>
+            <p>กิจกรรมนอกหลักสูตรสำหรับนักเรียนที่สนใจวิทยาศาสตร์และเทคโนโลยี</p>
+            <span class="avail-badge avail-open">ทุกวันพุธหลังเลิกเรียน</span>
+          </div>
+        </div>
+
+        <div class="internal-card">
+          <div class="resource-icon int-green">🌱</div>
+          <div>
+            <h3>โครงงานวิทยาศาสตร์</h3>
+            <p>แหล่งข้อมูลและตัวอย่างโครงงานวิทยาศาสตร์ของนักเรียนในปีที่ผ่านมา</p>
+            <span class="avail-badge avail-request">ติดต่อครูที่ปรึกษา</span>
+          </div>
+        </div>
+
+        <div class="internal-card">
+          <div class="resource-icon int-blue">🤖</div>
+          <div>
+            <h3>กิจกรรม STEM / Coding</h3>
+            <p>อุปกรณ์ Robotics, Arduino และชุดทดลอง STEM สำหรับกิจกรรมหุ่นยนต์และโคดดิ้ง</p>
+            <span class="avail-badge avail-request">ติดต่อครูผู้รับผิดชอบ</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div><!-- end tab-internal -->
+
+
+    <!-- ═══════════════════════════════════════
+         หัวข้อ 2 : แหล่งเรียนรู้ภายนอก
+    ════════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-external">
+
+      <div class="cat-title">🔬 เว็บไซต์วิทยาศาสตร์</div>
+      <div class="resource-grid">
+
+        <a href="https://www.scimath.org" target="_blank" rel="noopener" class="resource-card">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div class="resource-icon">🧮</div>
+            <div class="resource-info">
+              <h3>SCIMATH</h3>
+              <p>คลังความรู้วิทยาศาสตร์และคณิตศาสตร์ โดย สสวท. มีสื่อ แบบทดสอบ และบทเรียนออนไลน์</p>
+              <div class="ext-badge">↗ scimath.org</div>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://www.ipst.ac.th" target="_blank" rel="noopener" class="resource-card">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div class="resource-icon">📖</div>
+            <div class="resource-info">
+              <h3>สสวท.</h3>
+              <p>สถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี แหล่งหลักสูตรและสื่อการสอนอย่างเป็นทางการ</p>
+              <div class="ext-badge">↗ ipst.ac.th</div>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://www.nstda.or.th" target="_blank" rel="noopener" class="resource-card">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div class="resource-icon">🏛️</div>
+            <div class="resource-info">
+              <h3>สวทช.</h3>
+              <p>สำนักงานพัฒนาวิทยาศาสตร์และเทคโนโลยีแห่งชาติ ข่าวสาร งานวิจัย และนิทรรศการวิทยาศาสตร์</p>
+              <div class="ext-badge">↗ nstda.or.th</div>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://www.pbslearningmedia.org" target="_blank" rel="noopener" class="resource-card">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div class="resource-icon">📺</div>
+            <div class="resource-info">
+              <h3>PBS Learning Media</h3>
+              <p>วิดีโอและสื่อการสอนวิทยาศาสตร์จากสหรัฐอเมริกา มีเนื้อหาครอบคลุมหลายระดับชั้น</p>
+              <div class="ext-badge">↗ pbslearningmedia.org</div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="cat-title">💻 เทคโนโลยีและการเขียนโปรแกรม</div>
+      <div class="resource-grid">
+
+        <a href="https://code.org" target="_blank" rel="noopener" class="resource-card">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div class="resource-icon">👾</div>
+            <div class="resource-info">
+              <h3>Code.org</h3>
+              <p>เรียนเขียนโปรแกรมฟรี ตั้งแต่ระดับประถมถึงมัธยม รองรับภาษาไทย มีกิจกรรม Hour of Code</p>
+              <div class="ext-badge">↗ code.org</div>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://scratch.mit.edu" target="_blank" rel="noopener" class="resource-card">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div class="resource-icon">🐱</div>
+            <div class="resource-info">
+              <h3>Scratch</h3>
+              <p>สร้างโปรเจ็กต์และเกมด้วย Scratch จาก MIT เหมาะสำหรับผู้เริ่มต้นเรียนการเขียนโปรแกรม</p>
+              <div class="ext-badge">↗ scratch.mit.edu</div>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://www.python.org" target="_blank" rel="noopener" class="resource-card">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div class="resource-icon">🐍</div>
+            <div class="resource-info">
+              <h3>Python.org</h3>
+              <p>ภาษาโปรแกรม Python อย่างเป็นทางการ พร้อมเอกสาร บทเรียน และตัวอย่างการใช้งาน</p>
+              <div class="ext-badge">↗ python.org</div>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://www.thaicreate.com" target="_blank" rel="noopener" class="resource-card">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div class="resource-icon">🇹🇭</div>
+            <div class="resource-info">
+              <h3>ThaiCreate</h3>
+              <p>บทเรียนการเขียนโปรแกรมภาษาไทย Web, Mobile, Database ครอบคลุมหลายภาษาโปรแกรม</p>
+              <div class="ext-badge">↗ thaicreate.com</div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="cat-title">📺 วิดีโอการเรียนรู้และจำลองการทดลอง</div>
+      <div class="resource-grid">
+
+        <a href="https://www.khanacademy.org" target="_blank" rel="noopener" class="resource-card">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div class="resource-icon">🎓</div>
+            <div class="resource-info">
+              <h3>Khan Academy</h3>
+              <p>วิดีโอบทเรียนวิทยาศาสตร์ คณิตศาสตร์ และคอมพิวเตอร์ฟรี รองรับภาษาไทยบางหัวข้อ</p>
+              <div class="ext-badge">↗ khanacademy.org</div>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://www.youtube.com/@CrashCourse" target="_blank" rel="noopener" class="resource-card">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div class="resource-icon">▶️</div>
+            <div class="resource-info">
+              <h3>Crash Course (YouTube)</h3>
+              <p>ซีรีส์วิดีโอวิทยาศาสตร์ภาษาอังกฤษที่ดีที่สุด ชีววิทยา เคมี ฟิสิกส์ ดาราศาสตร์</p>
+              <div class="ext-badge">↗ YouTube</div>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://www.youtube.com/@TedEd" target="_blank" rel="noopener" class="resource-card">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div class="resource-icon">💡</div>
+            <div class="resource-info">
+              <h3>TED-Ed (YouTube)</h3>
+              <p>วิดีโออนิเมชันสั้นอธิบายแนวคิดวิทยาศาสตร์อย่างน่าสนใจ เหมาะสำหรับการกระตุ้นความสนใจ</p>
+              <div class="ext-badge">↗ YouTube</div>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://phet.colorado.edu/th" target="_blank" rel="noopener" class="resource-card">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div class="resource-icon">🧪</div>
+            <div class="resource-info">
+              <h3>PhET Simulations</h3>
+              <p>การทดลองเสมือนจริงสำหรับฟิสิกส์ เคมี ชีววิทยา และวิทยาศาสตร์โลก จาก Univ. of Colorado รองรับภาษาไทย</p>
+              <div class="ext-badge">↗ phet.colorado.edu/th</div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="cat-title">📝 แบบทดสอบและแบบฝึกหัด</div>
+      <div class="resource-grid">
+
+        <a href="https://www.trueplookpanya.com" target="_blank" rel="noopener" class="resource-card">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div class="resource-icon">🌸</div>
+            <div class="resource-info">
+              <h3>True Plookpanya</h3>
+              <p>คลังข้อสอบและสื่อการเรียนภาษาไทย ครอบคลุมทุกรายวิชาระดับมัธยมศึกษา พร้อมเฉลย</p>
+              <div class="ext-badge">↗ trueplookpanya.com</div>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://www.dek-d.com/board/exam" target="_blank" rel="noopener" class="resource-card">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div class="resource-icon">📋</div>
+            <div class="resource-info">
+              <h3>Dek-D ข้อสอบ</h3>
+              <p>ข้อสอบเก่า ONET, PAT และข้อสอบวิทยาศาสตร์แต่ละระดับชั้น พร้อมชุมชนนักเรียน</p>
+              <div class="ext-badge">↗ dek-d.com</div>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://quizlet.com" target="_blank" rel="noopener" class="resource-card">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div class="resource-icon">🃏</div>
+            <div class="resource-info">
+              <h3>Quizlet</h3>
+              <p>ฝึกทบทวนคำศัพท์และแนวคิดวิทยาศาสตร์ด้วยแฟลชการ์ดและเกม ใช้งานง่าย</p>
+              <div class="ext-badge">↗ quizlet.com</div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="cat-title">📚 ฐานข้อมูลและอ้างอิง</div>
+      <div class="resource-grid">
+
+        <a href="https://www.sciencedirect.com" target="_blank" rel="noopener" class="resource-card">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div class="resource-icon">📄</div>
+            <div class="resource-info">
+              <h3>ScienceDirect</h3>
+              <p>ฐานข้อมูลงานวิจัยและวารสารวิทยาศาสตร์ สำหรับค้นคว้าข้อมูลเชิงวิชาการ</p>
+              <div class="ext-badge">↗ sciencedirect.com</div>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://www.britannica.com/science" target="_blank" rel="noopener" class="resource-card">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div class="resource-icon">🌐</div>
+            <div class="resource-info">
+              <h3>Britannica Science</h3>
+              <p>สารานุกรมวิทยาศาสตร์ที่เชื่อถือได้ ค้นหาข้อมูลหัวข้อวิทยาศาสตร์พร้อมรูปภาพ</p>
+              <div class="ext-badge">↗ britannica.com</div>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://www.nasa.gov/students" target="_blank" rel="noopener" class="resource-card">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div class="resource-icon">🚀</div>
+            <div class="resource-info">
+              <h3>NASA for Students</h3>
+              <p>แหล่งเรียนรู้เกี่ยวกับดาราศาสตร์ อวกาศ และวิทยาศาสตร์โลกจาก NASA โดยตรง</p>
+              <div class="ext-badge">↗ nasa.gov</div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+
+    </div><!-- end tab-external -->
+
+  </div>
+</section>
+
+<footer>
+  <strong>กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี</strong><br>
+  โรงเรียนคลองใหญ่วิทยาคม อ.คลองใหญ่ จ.ตราด
+</footer>
+
+<script src="nav.js"></script>
+<script>
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
